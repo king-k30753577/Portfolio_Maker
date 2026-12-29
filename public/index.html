@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Maker — Build Your Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts for a polished look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== HEADER / NAVBAR ===== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <h1 class="logo">🎨 Portfolio Maker</h1>
+      <p class="subtitle">Build, customize, and download your portfolio in minutes</p>
+    </div>
+  </header>
+
+  <!-- ===== MAIN FORM CONTAINER ===== -->
+  <main class="container">
+    <form id="portfolioForm" autocomplete="off">
+
+      <!-- SECTION 1: Personal Information -->
+      <section class="card section-personal">
+        <h2 class="section-title">👤 Personal Information</h2>
+
+        <div class="form-row">
+          <div class="field-group">
+            <label for="fullName">Full Name <span class="required">*</span></label>
+            <input type="text" id="fullName" placeholder="e.g. Jane Doe" required data-save="fullName" />
+          </div>
+          <div class="field-group">
+            <label for="headline">Headline / Role</label>
+            <input type="text" id="headline" placeholder="e.g. Full-Stack Developer &amp; UI Designer" data-save="headline" />
+          </div>
+        </div>
+
+        <div class="field-group full-width">
+          <label for="bio">Bio / About Me</label>
+          <textarea id="bio" rows="4" placeholder="Tell the world about yourself in a few sentences..." data-save="bio"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="field-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" placeholder="e.g. San Francisco, CA" data-save="location" />
+          </div>
+          <div class="field-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="e.g. jane@example.com" data-save="email" />
+          </div>
+        </div>
+
+        <!-- Profile Photo Upload -->
+        <div class="field-group">
+          <label for="photoUpload">Profile Photo</label>
+          <div class="photo-upload-area" id="photoDropArea">
+            <div class="photo-placeholder" id="photoPlaceholder">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M15 8h.01M12 3a5 5 0 0 0-5 5v1a5 5 0 0 0-5 5v1a5 5 0 0 0 5 5h2a5 5 0 0 0 5-5v-1a5 5 0 0 0 5-5V8a5 5 0 0 0-5-5zM9 21v-1a5 5 0 0 1 6 0v1"/>
+              </svg>
+              <p>Click or drag to upload a photo</p>
+              <small>JPG, PNG up to 2 MB (stored locally)</small>
+            </div>
+            <img id="photoPreview" src="" alt="Photo preview" style="display:none;" />
+            <input type="file" id="photoUpload" accept="image/*" hidden />
+            <button type="button" class="btn-remove-photo" id="removePhotoBtn" style="display:none;">✕ Remove</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Social Links -->
+      <section class="card section-social">
+        <h2 class="section-title">🔗 Social &amp; Project Links</h2>
+
+        <div class="form-row links-grid">
+          <div class="field-group">
+            <label for="githubLink">GitHub</label>
+            <input type="url" id="githubLink" placeholder="https://github.com/username" data-save="github" />
+          </div>
+          <div class="field-group">
+            <label for="linkedinLink">LinkedIn</label>
+            <input type="url" id="linkedinLink" placeholder="https://linkedin.com/in/username" data-save="linkedin" />
+          </div>
+          <div class="field-group">
+            <label for="twitterLink">X / Twitter</label>
+            <input type="url" id="twitterLink" placeholder="https://x.com/username" data-save="twitter" />
+          </div>
+          <div class="field-group">
+            <label for="websiteLink">Website</label>
+            <input type="url" id="websiteLink" placeholder="https://yourwebsite.com" data-save="website" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Skills -->
+      <section class="card section-skills">
+        <h2 class="section-title">💡 Skills</h2>
+        <p class="section-desc">Add the skills you want to highlight.</p>
+        <div class="skills-input-row">
+          <input type="text" id="skillInput" placeholder="Type a skill and press Add (e.g., JavaScript)" data-save="skillInput" />
+          <button type="button" class="btn btn-primary btn-sm" id="addSkillBtn">+ Add</button>
+        </div>
+        <div class="tags-container" id="skillsContainer"></div>
+      </section>
+
+      <!-- SECTION 4: Projects -->
+      <section class="card section-projects">
+        <h2 class="section-title">🚀 Projects</h2>
+        <p class="section-desc">Showcase your best work with project cards.</p>
+        <div id="projectsContainer"></div>
+        <!-- Empty state shown when no projects exist -->
+        <div class="empty-state" id="projectsEmptyState">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          <p>No projects added yet. Click "<strong>+ Add Project</strong>" to showcase your work.</p>
+        </div>
+        <button type="button" class="btn btn-outline" id="addProjectBtn">+ Add Project</button>
+      </section>
+
+      <!-- SECTION 5: Experience -->
+      <section class="card section-experience">
+        <h2 class="section-title">💼 Experience</h2>
+        <p class="section-desc">List your professional experience.</p>
+        <div id="experienceContainer"></div>
+        <div class="empty-state" id="experienceEmptyState">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          <p>No experience added yet. Click "<strong>+ Add Experience</strong>" to list your roles.</p>
+        </div>
+        <button type="button" class="btn btn-outline" id="addExperienceBtn">+ Add Experience</button>
+      </section>
+
+      <!-- SECTION 6: Education -->
+      <section class="card section-education">
+        <h2 class="section-title">🎓 Education</h2>
+        <p class="section-desc">Include your educational background.</p>
+        <div id="educationContainer"></div>
+        <div class="empty-state" id="educationEmptyState">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          <p>No education entries added yet. Click "<strong>+ Add Education</strong>" to add your degrees.</p>
+        </div>
+        <button type="button" class="btn btn-outline" id="addEducationBtn">+ Add Education</button>
+      </section>
+
+      <!-- SECTION 7: Theme -->
+      <section class="card section-theme">
+        <h2 class="section-title">🎨 Theme &amp; Accent Color</h2>
+        <p class="section-desc">Choose how your final portfolio looks and feels.</p>
+        <div class="theme-options">
+          <!-- Theme: Minimalist Light — wireframe schematic with correct hex codes -->
+          <label class="theme-option">
+            <input type="radio" name="theme" value="light" checked data-save="theme" />
+            <div class="theme-preview theme-light">
+              <!-- Mini header bar -->
+              <div class="wireframe-bar wf-top"></div>
+              <!-- Mini card block -->
+              <div class="wireframe-card wf-card"></div>
+              <!-- Accent dot -->
+              <div class="wireframe-dot wf-dot"></div>
+              <!-- Label -->
+              <span class="theme-label">☀️ Minimalist Light</span>
+            </div>
+          </label>
+          <!-- Theme: Obsidian Dark -->
+          <label class="theme-option">
+            <input type="radio" name="theme" value="dark" data-save="theme" />
+            <div class="theme-preview theme-dark">
+              <div class="wireframe-bar wf-top"></div>
+              <div class="wireframe-card wf-card"></div>
+              <div class="wireframe-dot wf-dot"></div>
+              <span class="theme-label">🌙 Obsidian Dark</span>
+            </div>
+          </label>
+          <!-- Theme: Abyssal Water — deep ocean with cyan bioluminescence -->
+          <label class="theme-option">
+            <input type="radio" name="theme" value="ocean" data-save="theme" />
+            <div class="theme-preview theme-ocean">
+              <div class="wireframe-bar wf-top"></div>
+              <div class="wireframe-card wf-card"></div>
+              <div class="wireframe-dot wf-dot"></div>
+              <span class="theme-label">🌊 Abyssal Water</span>
+            </div>
+          </label>
+          <!-- Theme: Warm Stone — editorial earth tones -->
+          <label class="theme-option">
+            <input type="radio" name="theme" value="warm" data-save="theme" />
+            <div class="theme-preview theme-warm">
+              <div class="wireframe-bar wf-top"></div>
+              <div class="wireframe-card wf-card"></div>
+              <div class="wireframe-dot wf-dot"></div>
+              <span class="theme-label">🪨 Warm Stone</span>
+            </div>
+          </label>
+        </div>
+        <div class="custom-color-section">
+          <label for="customColor">Accent Color</label>
+          <div class="color-picker-row">
+            <input type="color" id="customColor" value="#4F46E5" />
+            <span class="color-hex">#4F46E5</span>
+          </div>
+          <small class="color-note">Pick any color or use a curated preset below:</small>
+          <div class="preset-colors">
+            <!-- Designer-tuned presets with titles matching the spec -->
+            <button type="button" class="color-swatch" data-color="#0284C7" style="background:#0284C7;" title="Electric Cyan"></button>
+            <button type="button" class="color-swatch" data-color="#06B6D4" style="background:#06B6D4;" title="Abyssal Aqua"></button>
+            <button type="button" class="color-swatch" data-color="#2563EB" style="background:#2563EB;" title="Royal Cobalt"></button>
+            <button type="button" class="color-swatch" data-color="#0D9488" style="background:#0D9488;" title="Deep Lagoon"></button>
+            <button type="button" class="color-swatch" data-color="#C2410C" style="background:#C2410C;" title="Terracotta Stone"></button>
+            <button type="button" class="color-swatch" data-color="#D97706" style="background:#D97706;" title="Warm Amber"></button>
+            <button type="button" class="color-swatch" data-color="#059669" style="background:#059669;" title="Emerald Slate"></button>
+            <button type="button" class="color-swatch" data-color="#4F46E5" style="background:#4F46E5;" title="Indigo Ink"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Auto-save status indicator -->
+      <div class="save-status" id="saveStatus">✓ Saved locally</div>
+
+    </form>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="app-footer">
+    <p>Built with ❤️ using nothing but HTML, CSS, JS &amp; Python</p>
+  </footer>
+
+  <!-- ===== STICKY BOTTOM ACTION BAR (Glassmorphic FAB) ===== -->
+  <div class="sticky-action-bar" id="stickyActionBar">
+    <div class="action-bar-inner">
+      <!-- Left actions -->
+      <div class="action-bar-left">
+        <button type="button" class="btn btn-icon" id="previewBtn" title="Live Preview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          Preview
+        </button>
+        <button type="button" class="btn btn-icon" id="importBtn" title="Import JSON">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Import
+        </button>
+        <button type="button" class="btn btn-icon" id="exportBtn" title="Export JSON">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          Export
+        </button>
+        <button type="button" class="btn btn-icon btn-danger" id="resetAllBtn" title="Reset All Data">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          </svg>
+          Reset
+        </button>
+      </div>
+      <!-- Right CTA -->
+      <button type="submit" form="portfolioForm" class="btn btn-download" id="downloadBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download Portfolio HTML
+      </button>
+    </div>
+  </div>
+
+  <!-- Hidden file input for import -->
+  <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+
+  <!-- ===== LIVE PREVIEW MODAL ===== -->
+  <div class="modal-overlay" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="previewTitle">⚡ Live Portfolio Preview</h3>
+        <button type="button" class="modal-close" id="closePreviewBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <iframe id="previewIframe" sandbox="allow-same-origin" title="Portfolio Preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONFIRM RESET MODAL ===== -->
+  <div class="modal-overlay" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="modal-content modal-sm">
+      <div class="modal-header">
+        <h3 id="resetTitle">⚠️ Confirm Reset</h3>
+      </div>
+      <div class="modal-body">
+        <p>This will clear <strong>all</strong> form fields, skills, dynamic entries, uploaded photo, and saved progress. Are you sure?</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelResetBtn">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmResetBtn">Yes, Reset Everything</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
