@@ -111,8 +111,15 @@ The generated file is **fully self-contained**: all CSS is embedded inline, your
 
 ---
 
-## 📄 License
+## DEMO-IMAGE
+![demo_image1](./Demo/Screenshot_2026-12-29-17-33-21-71.jpg)
+![demo_image2](./Demo/Screenshot_2026-12-29-17-40-40-18_40deb401b9ffe8e1df2f1cc5ba480b12.jpg)
+![demo_image3](./Demo/)
 
+---
+
+## 📄 License
+[Lisence](./LICENCE)
 This project is provided as-is for personal and educational use. Feel free to modify and distribute freely.
 
 ---
