@@ -120,7 +120,7 @@ The generated file is **fully self-contained**: all CSS is embedded inline, your
 ---
 
 ## 📄 License
-[Lisence](./LICENCE)
+[Lisence](./LICENSE)
 This project is provided as-is for personal and educational use. Feel free to modify and distribute freely.
 
 ---
