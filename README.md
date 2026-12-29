@@ -112,9 +112,10 @@ The generated file is **fully self-contained**: all CSS is embedded inline, your
 ---
 
 ## DEMO-IMAGE
+# User Interface
 ![demo_image1](./Demo/Screenshot_2026-12-29-17-33-21-71.jpg)
-![demo_image2](./Demo/Screenshot_2026-12-29-17-40-40-18_40deb401b9ffe8e1df2f1cc5ba480b12.jpg)
-![demo_image3](./Demo/)
+# Output
+![demo_image2](./Demo/Screenshot_2026-12-29-17-41-03-37_40deb401b9ffe8e1df2f1cc5ba480b12.jpg)
 
 ---
 
